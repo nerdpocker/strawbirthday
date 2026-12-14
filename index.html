@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Birthday Surprise</title>
-<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,600&family=Sniglet:wght@400;800&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--pill:#fff;--pt:#53664B;--tt:#B66E80;--card:#FFF9EE;--ct:#53664B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -184,11 +186,128 @@ body:has(#play .lt) #title{visibility:hidden}
 
 /* Keep the birthday greeting within the mobile viewport. */
 .hb span{font-size:clamp(40px,13vw,76px);max-width:100%;overflow-wrap:normal}
+
+/* Fresh, consistent typography and immediate birthday message */
+:root{--ui-font:"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,sans-serif;--display-font:"Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+body{font-family:var(--ui-font)}
+#title,body.day #title{font-family:var(--display-font);font-size:clamp(28px,8vw,40px);font-weight:650;letter-spacing:-1.15px;line-height:1.16;color:#af315d;text-shadow:none}
+#title::after{content:none;display:none}
+#hint{font-family:var(--ui-font);font-size:14px;font-weight:450;line-height:1.5;color:#74535e}
+.btn{font-family:var(--ui-font);font-weight:600;letter-spacing:0}
+.card h3,.card.tk h3{font-family:var(--display-font);font-weight:650;letter-spacing:-.6px}
+#card .pcf b{font:650 clamp(17px,5.5vw,23px)/1.2 var(--display-font);letter-spacing:-.3px}
+#card .pcf span{font:500 10px/1.4 var(--ui-font);letter-spacing:1.6px}
+.hb{font-family:var(--display-font);background:radial-gradient(ellipse at 50% 42%,#fff 0%,#fff1f6 55%,#ffdfeb 100%);padding:30px 24px;gap:20px}
+.hb h2{font:650 clamp(39px,12vw,70px)/1.04 var(--display-font);letter-spacing:-.05em;color:#bc3865;margin:0;text-shadow:none;max-width:100%;animation:none;opacity:1;transform:none}
+.hb p{font:400 clamp(16px,4.3vw,19px)/1.65 var(--ui-font);max-width:320px;color:#644752;margin:0;text-shadow:none;animation:none;opacity:1;transform:none}
+#play .envelope-label{font:500 17px/1.4 var(--ui-font);letter-spacing:-.2px;color:#a52f56}
+#play .env2 .el{font:600 16px/1.4 var(--display-font);letter-spacing:-.2px}
+#play .env2 .sl{font:650 10px/1 var(--ui-font);letter-spacing:.6px;display:flex;align-items:center;justify-content:center}
+#play .lt h3{font:650 clamp(24px,6.7vw,30px)/1.2 var(--display-font);letter-spacing:-.9px}
+#play .lt p{font:400 16px/1.65 var(--ui-font);color:#59434c}
+#play .lt p.sig{font:600 16px/1.5 var(--ui-font);color:#b33d65;text-align:left;margin:6px 0 4px}
+@media(max-height:600px){#title,body.day #title{font-size:25px;top:10px}#hint{font-size:12px}#play .lt p{font-size:14px;line-height:1.55}}
+
+
+/* Expressive birthday lettering and the original balloon typography */
+#title,body.day #title{top:calc(env(safe-area-inset-top,0px) + 24px);display:flex;flex-direction:column;align-items:center;gap:0;padding:0 12px;font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:0;line-height:1;color:#ba3966;text-shadow:none}
+#title .birthday-word{font-size:clamp(40px,11vw,60px);font-style:italic;letter-spacing:-2px;line-height:1.03;text-shadow:0 2px 0 #fff8fa}
+#title .surprise-word{font-size:clamp(22px,6vw,32px);font-weight:600;letter-spacing:.12em;color:#a52f56;line-height:1.18;margin-top:2px}
+#title::after{content:none;display:none}
+#hud{top:calc(env(safe-area-inset-top,0px) + 125px)}
+.hb{font-family:'Sniglet','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:800;gap:0;background:radial-gradient(ellipse at 50% 40%,#FFFDFE 0%,#FFF3F8 58%,#ECF7E0 100%);padding:24px}
+.hb span{display:block;font-family:inherit;font-weight:800;font-size:clamp(40px,13vw,76px);line-height:1.04;color:#D45481;letter-spacing:0;text-shadow:0 3px 0 #FFD8E5;max-width:100%;animation:none!important;opacity:1;transform:none}
+.hb em{font:400 17px/1.65 'Fredoka',system-ui,sans-serif;color:#6D5961;max-width:340px;padding:0 10px;margin:16px auto 0;text-shadow:none;animation:none!important;opacity:1;transform:none}
+@media(max-height:600px){#title,body.day #title{top:calc(env(safe-area-inset-top,0px) + 8px);flex-direction:row;justify-content:center;align-items:baseline;gap:8px}#title .birthday-word{font-size:30px;letter-spacing:-1px}#title .surprise-word{font-size:23px;letter-spacing:.02em}#hud{top:calc(env(safe-area-inset-top,0px) + 49px)}}
+
+
+/* V5: cohesive strawberry bubble lettering */
+:root{--bubble-font:'Sniglet','Arial Rounded MT Bold','Nunito',system-ui,sans-serif;--bubble-ink:#cf4e7d}
+#title,body.day #title{
+ top:calc(env(safe-area-inset-top,0px) + 20px);display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 16px;
+ font-family:var(--bubble-font);font-weight:800;line-height:1.02;letter-spacing:0;color:var(--bubble-ink);text-shadow:none;
+}
+#title .birthday-word,#title .surprise-word,.hb span,.card h3,#play .lt h3,#card .pcf b,#play .envelope-label,#play .env2 .el{
+ font-family:var(--bubble-font)!important;font-weight:800!important;font-style:normal!important;
+ letter-spacing:-.035em!important;color:var(--bubble-ink)!important;
+ -webkit-text-stroke:.012em var(--bubble-ink);paint-order:stroke fill;
+ text-shadow:0 .045em 0 #f8c8d8,0 .085em 0 #fff9fb!important;
+}
+#title .birthday-word,#title .surprise-word{font-size:clamp(34px,10.5vw,58px);line-height:1.02;margin:0;}
+#title::after,#card .pcf::after{content:none!important;display:none!important}
+#hud{top:calc(env(safe-area-inset-top,0px) + clamp(115px,calc(24vw + 30px),158px))}
+.hb{gap:0;padding:24px 18px}
+.hb span{font-size:clamp(42px,13.8vw,83px);line-height:1.05;animation:none!important;transition:none!important;opacity:1!important;transform:none!important;max-width:100%;white-space:nowrap}
+.hb em,.hb p{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+.card h3,#play .lt h3{font-size:clamp(25px,7.4vw,34px);line-height:1.16;letter-spacing:-.025em!important}
+#card .pcf b{font-size:clamp(19px,5.9vw,25px);line-height:1.15}
+#play .envelope-label{font-size:clamp(19px,5.6vw,25px);line-height:1.2}
+#play .env2 .el{font-size:18px;line-height:1.2}
+@media(max-height:600px){
+ #title,body.day #title{top:calc(env(safe-area-inset-top,0px) + 8px);flex-direction:row;justify-content:center;gap:8px;align-items:center}
+ #title .birthday-word,#title .surprise-word{font-size:clamp(24px,7.5vw,34px)}
+ #hud{top:calc(env(safe-area-inset-top,0px) + 48px)}
+ #play .lt h3{font-size:25px}
+}
+
+/* V6: stacked big title with instruction underneath */
+#title, body.day #title{
+  top: calc(env(safe-area-inset-top,0px) + 18px) !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:0 !important;
+  padding:0 14px !important;
+  text-align:center !important;
+}
+#title .birthday-word,
+#title .surprise-word{
+  display:block !important;
+  font-family:'Sniglet','Arial Rounded MT Bold',system-ui,sans-serif !important;
+  font-style:normal !important;
+  font-weight:800 !important;
+  color:#d75487 !important;
+  letter-spacing:-1.8px !important;
+  text-shadow:0 3px 0 rgba(255,255,255,.95), 0 8px 18px rgba(215,84,135,.18) !important;
+}
+#title .birthday-word{
+  font-size:clamp(44px,12vw,68px) !important;
+  line-height:.88 !important;
+}
+#title .surprise-word{
+  margin-top:-4px !important;
+  font-size:clamp(42px,11.2vw,64px) !important;
+  line-height:.9 !important;
+}
+#hud{
+  top:calc(env(safe-area-inset-top,0px) + 152px) !important;
+  padding:0 18px !important;
+}
+#hint{
+  max-width:350px !important;
+  font-size:14px !important;
+  line-height:1.45 !important;
+  padding:10px 16px !important;
+  border-radius:18px !important;
+  background:rgba(255,255,255,.72) !important;
+  box-shadow:0 8px 22px rgba(215,84,135,.08) !important;
+  text-shadow:none !important;
+  color:#7b5563 !important;
+}
+@media (max-height: 700px){
+  #title, body.day #title{top:calc(env(safe-area-inset-top,0px) + 10px) !important;}
+  #title .birthday-word{font-size:clamp(36px,10.8vw,54px) !important;}
+  #title .surprise-word{font-size:clamp(34px,10vw,50px) !important;}
+  #hud{top:calc(env(safe-area-inset-top,0px) + 118px) !important;}
+  #hint{font-size:13px !important; padding:8px 14px !important;}
+}
+
 </style>
 </head>
 <body>
 <div id="bgn" class="bg"></div><div id="bgd" class="bg"></div><div id="stars"></div><div id="bokeh"></div>
-<div id="title">Birthday Surprise</div>
+<div id="title" aria-label="Birthday Surprise"><span class="birthday-word">Birthday</span><span class="surprise-word">Surprise</span></div>
 <div id="hud"><div id="hint"></div></div>
 <svg id="world" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fresh strawberry birthday music box with matcha hints and a tiny birthday cake"></svg>
 <canvas id="cf"></canvas>
@@ -258,23 +377,23 @@ function dtick(){if(phase!=='key'){ang+=.03*(phase==='play'?tempo:.8);
     B[i].setAttribute('transform',t);F[i].setAttribute('transform',t);B[i].style.opacity=front?0:1;F[i].style.opacity=front?1:0}}
   requestAnimationFrame(dtick)}
 /* flow */
-function setProg(){const p=Math.min(1,prog/720);$('#kp').setAttribute('stroke-dasharray',`${(p*194.8).toFixed(1)} 200`);if(phase==='key')hint(`Mixing the strawberry sparkle… ${Math.round(p*100)}%`)}
+function setProg(){const p=Math.min(1,prog/720);$('#kp').setAttribute('stroke-dasharray',`${(p*194.8).toFixed(1)} 200`);if(phase==='key')hint(`Turning the key… ${Math.round(p*100)}%`)}
 function addTurn(d){if(phase!=='key')return;const before=Math.floor(prog/45);prog+=d;rot+=d;$('#kr').style.transform=`rotate(${rot}deg)`;
   if(Math.floor(prog/45)>before)mb(900+prog,.12,.05);setProg();if(prog>=720)openBox()}
-function openBox(){phase='opening';$('#key').blur();$('#key').setAttribute('tabindex','-1');hint('The music box is opening… something sweet is coming');mb(523,1,.1);W.classList.add('open');
+function openBox(){phase='opening';$('#key').blur();$('#key').setAttribute('tabindex','-1');hint('Your music box is opening…');mb(523,1,.1);W.classList.add('open');
   T(()=>{W.classList.add('rise');[392,523,659,784].forEach((f,i)=>T(()=>mb(f,1),i*140));motes()},900);
-  T(()=>{phase='ready';hint('Backsound is on — enjoy the little birthday moment');play(0)},2600);
+  T(()=>{phase='ready';hint('Enjoy the birthday song.');play(0)},2600);
   setInterval(()=>{if(['play','wish','ready'].includes(phase))motes()},5000)}
 function play(i){if(i===0)phase='play';
-  if(i>=SEQ.length){phase='wish';W.classList.add('wishing');hint('Tap the candle flames to turn them off one by one');return}
+  if(i>=SEQ.length){phase='wish';W.classList.add('wishing');hint('Make a wish, then tap a candle to blow them out.');return}
   const n=SEQ[i];mb(NF[n[0]],.9);note();const k=LIGHT.indexOf(i);if(k>=0){const c=document.querySelector(`.cd[data-i="${k}"]`);c.classList.add('lit');mb(1318,.3,.05)}
   T(()=>play(i+1),parseFloat(n.slice(1))*250/tempo)}
 function extinguish(i){const g=document.querySelector(`.cd[data-i="${i}"]`);if(!g||g.classList.contains('off'))return;g.classList.add('off');mb(300+i*70,.2,.08);
-  if(!document.querySelector('.cd:not(.off)')&&phase==='wish'){phase='bloom';wishUp();document.body.classList.add('day');hint('Wish sent successfully — time for the surprises');T(()=>{phase='drawers';W.classList.add('dh');hint('Open the drawers and collect the little surprises (0/3)')},3200)}}
+  if(!document.querySelector('.cd:not(.off)')&&phase==='wish'){phase='bloom';wishUp();document.body.classList.add('day');hint('Make a wish! Your surprises are ready.');T(()=>{phase='drawers';W.classList.add('dh');hint('Open the drawers and collect the little surprises (0/3)')},3200)}}
 function blowFrom(i){if(phase!=='wish')return;noise(1);document.querySelectorAll('.cd').forEach(g=>{const k=+g.dataset.i;T(()=>extinguish(k),Math.abs(k-i)*170)})}
 function burst(x,y,i){const cols=[['#B66E80','#fff'],COL,['#B66E80','#C17B87','#92A97D','#fff']][i];add(Array.from({length:rm?14:i===1?60:80},(_,k)=>{const a=Math.random()*6.283,v=2+Math.random()*5;return i===1?{k:'c',x,y,vx:Math.cos(a)*v,vy:-Math.abs(Math.sin(a))*v-2,g:.12,s:6+Math.random()*6,a:Math.random()*6,va:.25,l:110,c:cols[k%cols.length]}:{k:'w',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.05,s:2+Math.random()*2,l:70+Math.random()*30,ph:0,c:cols[k%cols.length]}}))}
 function done(){gifts++;phase='drawers';hint(`Surprises opened: ${gifts}/3`);
-  if(gifts===3){phase='end';confetti();balloons();[523,659,784,1047,1318].forEach((f,k)=>T(()=>mb(f,1),300+k*140));T(()=>{hint('All surprises opened — enjoy your sweetest birthday yet');$('#replay').textContent='Replay the party';$('#replay').hidden=false},900)}}
+  if(gifts===3){phase='end';confetti();balloons();[523,659,784,1047,1318].forEach((f,k)=>T(()=>mb(f,1),300+k*140));T(()=>{hint('All surprises opened. Have a wonderful birthday!');$('#replay').textContent='Replay the party';$('#replay').hidden=false},900)}}
 function openDrawer(i){const d=document.querySelector(`.dr[data-i="${i}"]`);if(d.classList.contains('op'))return;d.classList.add('op');phase='game';
   const[bx,by]=pos(d);burst(bx,by,0);mb(784,.5);mb(988,.6,.1);
   if(i===0)oneBalloon(d);
@@ -284,9 +403,9 @@ function oneBalloon(d){const L=$('#play');L.hidden=false;L.innerHTML='';L.style.
   const b=document.createElement('div');b.className='one';b.style.cssText=`left:${bx-46}px;top:${by-100}px`;L.appendChild(b);hint('Tap the balloon to pop it');
   b.addEventListener('pointerdown',e=>{e.stopPropagation();const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;b.remove();
     burst(x,y,1);burst(x,y,0);mb(260,.25,.18);mb(880,.5,.1);L.style.background='rgba(248,244,235,.96)';
-    const h=document.createElement('div');h.className='hb';h.innerHTML='<span>Happy</span><span style="animation-delay:.25s">Birthday!</span><em>I hope you get to do all your favorite things today. Have fun, eat lots of cake, and enjoy your day!</em>';L.appendChild(h);
+    const h=document.createElement('div');h.className='hb';h.innerHTML='<span>Happy</span><span>Birthday!</span><em>I hope you get to do all your favorite things today. Have fun, eat lots of cake, and enjoy your day!</em>';L.appendChild(h);
     $('#hud').style.visibility='hidden';T(confetti,300);[523,659,784,1047,1318].forEach((f,k)=>T(()=>mb(f,1),400+k*150));
-    const fin=()=>{if(fin.d)return;fin.d=1;L.hidden=true;L.innerHTML='';L.style.background='';$('#hud').style.visibility='';done()};const xb=document.createElement('button');xb.className='x';xb.textContent='✕';xb.setAttribute('aria-label','Close');xb.onclick=fin;L.appendChild(xb);T(fin,6200)},{once:true})}
+    const fin=()=>{if(fin.d)return;fin.d=1;L.hidden=true;L.innerHTML='';L.style.background='';$('#hud').style.visibility='';done()};const xb=document.createElement('button');xb.className='x';xb.textContent='✕';xb.setAttribute('aria-label','Close');xb.onclick=fin;L.appendChild(xb)},{once:true})}
 function envelope(){const L=$('#play');L.hidden=false;L.style.background='';L.classList.add('envelope-scene');
   L.innerHTML='<div class="ew"><button type="button" class="env2" aria-label="Open the birthday letter"><span class="eb"></span><span class="el">A little note</span><span class="ex"></span><span class="sl">OPEN</span><span class="ef"></span></button><p class="envelope-label">A little note for you</p></div>';hint('Tap the envelope to open the letter');
   const e=L.querySelector('.env2');
