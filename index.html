@@ -351,7 +351,24 @@ body{font-family:var(--ui-font)}
   #hint{font-size:12px !important;}
   body:has(#replay:not([hidden])) #world{top:64px;height:calc(100% - 160px);}
 }
+/* Surat di kartu Limited Edition: rata kanan-kiri */
+#card .pc-note{padding:6px 6px 2px;margin-top:4px}
+#card .pc-note p{
+  margin:0 0 10px;
+  font:400 13px/1.6 var(--ui-font);
+  color:#6d5961;
+  text-align:justify;
+  text-justify:inter-word;
+  text-align-last:left;
+}
+#card .pc-note p:last-child{margin-bottom:0}
 
+/* Tombol tidak tertutup watermark Netlify */
+#card.ov{
+  align-items:flex-start;
+  padding-bottom:calc(max(20px,env(safe-area-inset-bottom)) + 96px);
+}
+#card .pcw{margin:auto;max-height:none}
 </style>
 </head>
 <body>
@@ -460,7 +477,7 @@ function envelope(){const L=$('#play');L.hidden=false;L.style.background='';L.cl
   const e=L.querySelector('.env2');
   e.addEventListener('click',()=>{if(e.classList.contains('open'))return;e.classList.add('open');[392,523,659,784].forEach((f,k)=>T(()=>mb(f,1),k*130));
     T(()=>{hint('Take your time reading it');const c=document.createElement('div');c.className='card lt';
-           c.innerHTML='<h3>surat dari akuu</h3><div class="bd"><p>halooo cees, happy birthday! upss makin tua upss #orangmudanihbos #izin hehehe ✌🏻✌🏻</p><p>di hari ulang tahun kamu ini, aku mau bilang terima kasih sudah bertahan sampai detik ini, cees. terima kasih sudah kuat menjalani perjalanan yang ngga selalu mulus. pasti udah banyak banget jalan penuh rintangan yang kamu lewati, but look at you, you’re still here and that’s something worth being proud of, cees. jangan pernah ngerasa kalau usaha-usaha kecil yang kamu lakuin selama ini ngga berarti, yaa cees, karena semuanya punya nilai tersendiri.</p><p>semoga ke depannya kamu lebih banyak menemukan kebahagiaan, lebih sering mendapatkan hal-hal yang kamu harapkan dan selalu punya alasan untuk tersenyum. jangan lupa kasih diri kamu sendiri waktu untuk istirahat dan menikmati hidup, yaa cees. you don’t have to figure everything out all at once. take your time, grow at your own pace, and be kind to yourself, cees. jangan pernah lupa buat selalu sayang sama diri kamu sendiri yaa.</p><p>semoga semua hal yang sedang kamu usahakan selalu menemukan jalannya, mimpi-mimpi kamu satu per satu tercapai dan kamu selalu dikelilingi orang-orang yang tulus sayang sama kamu. semoga kamu juga dijauhkan dari orang-orang yang punya niat ngga baik. jangan sampai kamu kehilangan hal-hal kecil yang selama ini bikin kamu bersemangat untuk menjalani hari, yaa cees.</p><p>once again, happy birthday, cees! selamat menikmati babak baru dalam hidup kamu. i’m rooting for you, always! semoga dunia selalu memperlakukan kamu dengan baik.</p><p class="sig">dari aku 🤍</p></div><button class="btn">Fold it back</button>';
+           c.innerHTML='<h3>surat dari akuu</h3><div class="bd"><p>halooo cees, happy birthday! upss makin tua upss #orangmudanihbos #izin hehehe ✌🏻✌🏻</p><p>di hari ulang tahun kamu ini, aku mau bilang terima kasih sudah bertahan sampai detik ini, cees. terima kasih sudah kuat menjalani perjalanan yang ngga selalu mulus. pasti udah banyak banget jalan penuh rintangan yang kamu lewati, but look at you, you’re still here and that’s something worth being proud of, cees. jangan pernah ngerasa kalau usaha-usaha kecil yang kamu lakuin selama ini ngga berarti, yaa cees, karena semuanya punya nilai tersendiri.</p><p>semoga ke depannya kamu lebih banyak menemukan kebahagiaan, lebih sering mendapatkan hal-hal yang kamu harapkan dan selalu punya alasan untuk tersenyum. jangan lupa kasih diri kamu sendiri waktu untuk istirahat dan menikmati hidup, yaa cees. you don’t have to figure everything out all at once. take your time, grow at your own pace, and be kind to yourself, cees. jangan pernah lupa buat selalu sayang sama diri kamu sendiri yaa.</p><p>semoga semua hal yang sedang kamu usahakan selalu menemukan jalannya, mimpi-mimpi kamu satu per satu tercapai dan kamu selalu dikelilingi orang-orang yang tulus sayang sama kamu. semoga kamu juga dijauhkan dari orang-orang yang punya niat ngga baik. jangan sampai kamu kehilangan hal-hal kecil yang selama ini bikin kamu bersemangat untuk menjalani hari, yaa cees.</p><p>once again, happy birthday, cees! selamat menikmati babak baru dalam hidup kamu. i’m rooting for you, always! semoga dunia selalu memperlakukan kamu dengan baik.</p><p class="sig">🤍</p></div><button class="btn">Fold it back</button>';
       L.querySelector('.ew')?.remove();L.appendChild(c);c.querySelector('button').onclick=()=>{L.hidden=true;L.innerHTML='';L.style.background='';L.classList.remove('envelope-scene');confetti();done()}},1400)},{once:true})}
 function reset(){TM.forEach(clearTimeout);TM=[];PA=[];phase='key';prog=rot=gifts=0;tempo=1;document.body.classList.remove('day');W.setAttribute('class','');$('#hud').style.visibility='';$('#play').hidden=true;$('#play').classList.remove('envelope-scene');$('#play').innerHTML='';$('#play').style.background='';$('#card').hidden=true;build();bind();
   hint('Turn the key to start the sweetest little party');$('#replay').hidden=true}
